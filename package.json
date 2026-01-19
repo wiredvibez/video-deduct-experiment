@@ -1,0 +1,33 @@
+{
+  "name": "insta-reel-dl",
+  "version": "1.0.0",
+  "description": "Instagram Reel downloader - downloads public reels to your desktop",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "web": "node src/server.js",
+    "postinstall": "node scripts/setup-ytdlp.js"
+  },
+  "keywords": [
+    "instagram",
+    "reel",
+    "downloader",
+    "scraper"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "openai": "^6.16.0",
+    "ora": "^8.0.1",
+    "ws": "^8.19.0",
+    "yt-dlp-wrap": "^2.3.12"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
