@@ -6,22 +6,23 @@
   <title>Reel Analyzer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0a0a0f;
-      --bg-card: #12121a;
-      --bg-input: #1a1a25;
-      --accent: #ff3366;
-      --accent-glow: rgba(255, 51, 102, 0.3);
-      --accent-secondary: #ff6b35;
-      --text-primary: #ffffff;
-      --text-secondary: #8b8b9e;
-      --text-muted: #5a5a6e;
-      --border: #2a2a3a;
-      --success: #00d084;
-      --error: #ff4757;
-      --info: #6366f1;
+      --bg: #0d0d0d;
+      --bg-elevated: #161616;
+      --bg-surface: #1c1c1c;
+      --bg-muted: #242424;
+      --accent: #e8443a;
+      --accent-dim: #c93830;
+      --cream: #f5f0e8;
+      --cream-dim: #d4cfc7;
+      --text: #e8e4de;
+      --text-secondary: #9a958c;
+      --text-muted: #5c5852;
+      --border: #2e2e2e;
+      --success: #4ade80;
+      --error: #f87171;
     }
 
     * {
@@ -31,23 +32,20 @@
     }
 
     body {
-      font-family: 'Outfit', sans-serif;
-      background: var(--bg-dark);
+      font-family: 'Sora', sans-serif;
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
-      padding: 20px;
-      overflow-x: hidden;
+      line-height: 1.5;
     }
 
-    .bg-pattern {
+    /* Subtle grain texture */
+    body::before {
+      content: '';
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background:
-        radial-gradient(ellipse at 20% 20%, rgba(255, 51, 102, 0.08) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 80%, rgba(255, 107, 53, 0.06) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 50%, rgba(99, 102, 241, 0.04) 0%, transparent 70%);
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      opacity: 0.03;
       pointer-events: none;
       z-index: 0;
     }
@@ -56,96 +54,99 @@
       position: relative;
       z-index: 1;
       display: flex;
-      gap: 24px;
-      max-width: 1400px;
+      gap: 32px;
+      max-width: 1200px;
       margin: 0 auto;
-      min-height: calc(100vh - 40px);
-      transition: all 0.5s ease;
+      padding: 40px 24px;
+      min-height: 100vh;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .app.single-column {
       justify-content: center;
+      align-items: flex-start;
+      padding-top: 80px;
     }
 
     .app.split-view .left-panel {
-      flex: 0 0 400px;
+      flex: 0 0 380px;
     }
 
     .app.split-view .right-panel {
       flex: 1;
       display: block;
+      max-width: 520px;
     }
 
     .left-panel {
       width: 100%;
-      max-width: 480px;
-      transition: all 0.5s ease;
+      max-width: 420px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .right-panel {
       display: none;
-      animation: slideIn 0.5s ease-out;
+      animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateX(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
+    /* Card */
     .card {
-      background: var(--bg-card);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 32px;
-      box-shadow:
-        0 4px 24px rgba(0, 0, 0, 0.4),
-        0 0 80px var(--accent-glow);
+      border-radius: 20px;
+      padding: 36px;
     }
 
-    .logo {
-      text-align: center;
-      margin-bottom: 28px;
+    /* Logo Section */
+    .brand {
+      margin-bottom: 32px;
     }
 
-    .logo-icon {
-      width: 56px;
-      height: 56px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-      border-radius: 14px;
-      display: inline-flex;
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--accent);
+      border-radius: 12px;
+      display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 32px var(--accent-glow);
     }
 
-    .logo-icon svg {
-      width: 28px;
-      height: 28px;
+    .brand-icon svg {
+      width: 22px;
+      height: 22px;
       fill: white;
     }
 
-    h1 {
-      font-size: 24px;
+    .brand h1 {
+      font-size: 22px;
       font-weight: 600;
-      color: var(--text-primary);
+      color: var(--cream);
       letter-spacing: -0.5px;
     }
 
-    .subtitle {
+    .brand-tagline {
       color: var(--text-secondary);
-      font-size: 13px;
-      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 400;
+      margin-top: 4px;
     }
 
+    /* Form */
     .input-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .input-wrapper {
@@ -154,14 +155,14 @@
 
     input[type="text"] {
       width: 100%;
-      padding: 14px 18px;
-      padding-right: 70px;
-      background: var(--bg-input);
-      border: 2px solid var(--border);
+      padding: 16px 20px;
+      padding-right: 80px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      color: var(--text-primary);
+      color: var(--text);
       font-size: 14px;
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Sora', sans-serif;
       transition: all 0.2s ease;
       outline: none;
     }
@@ -172,42 +173,44 @@
 
     input[type="text"]:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-glow);
+      background: var(--bg-muted);
     }
 
     .paste-btn {
       position: absolute;
-      right: 8px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
-      background: var(--border);
-      border: none;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       color: var(--text-secondary);
       font-size: 12px;
-      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-family: 'Sora', sans-serif;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
     }
 
     .paste-btn:hover {
       background: var(--accent);
+      border-color: var(--accent);
       color: white;
     }
 
     .analyze-btn {
       width: 100%;
-      padding: 14px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      padding: 16px 20px;
+      background: var(--accent);
       border: none;
       border-radius: 12px;
       color: white;
       font-size: 15px;
       font-weight: 600;
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Sora', sans-serif;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -215,12 +218,16 @@
     }
 
     .analyze-btn:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px var(--accent-glow);
+      background: var(--accent-dim);
+      transform: translateY(-1px);
+    }
+
+    .analyze-btn:active:not(:disabled) {
+      transform: translateY(0);
     }
 
     .analyze-btn:disabled {
-      opacity: 0.6;
+      opacity: 0.7;
       cursor: not-allowed;
     }
 
@@ -231,7 +238,7 @@
 
     /* Progress Section */
     .progress-section {
-      margin-top: 24px;
+      margin-top: 28px;
       display: none;
     }
 
@@ -245,19 +252,19 @@
       to { opacity: 1; }
     }
 
-    .stage-indicator {
+    .stage-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .stage-number {
+    .stage-badge {
       background: var(--accent);
       color: white;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -265,90 +272,101 @@
       font-weight: 600;
     }
 
-    .stage-name {
-      color: var(--text-primary);
+    .stage-label {
+      color: var(--text);
       font-size: 14px;
+      font-weight: 500;
       flex: 1;
     }
 
     .elapsed-timer {
-      font-family: 'Monaco', 'Consolas', monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
       color: var(--accent);
-      background: var(--bg-input);
-      padding: 4px 10px;
-      border-radius: 6px;
-      min-width: 65px;
+      background: var(--bg-surface);
+      padding: 6px 12px;
+      border-radius: 8px;
+      min-width: 60px;
       text-align: center;
+      font-weight: 500;
     }
 
     .elapsed-timer.complete {
       color: var(--success);
-      background: rgba(0, 208, 132, 0.15);
+      background: rgba(74, 222, 128, 0.1);
     }
 
-    .progress-bar {
-      height: 8px;
-      background: var(--bg-input);
-      border-radius: 4px;
+    .progress-track {
+      height: 6px;
+      background: var(--bg-surface);
+      border-radius: 3px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
-      border-radius: 4px;
+      background: var(--accent);
+      border-radius: 3px;
       transition: width 0.3s ease;
     }
 
     .status-message {
-      margin-top: 16px;
-      padding: 12px 16px;
-      border-radius: 10px;
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 12px;
       font-size: 13px;
+      font-weight: 500;
       display: none;
     }
 
     .status-message.show {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      display: block;
     }
 
     .status-message.success {
-      background: rgba(0, 208, 132, 0.15);
+      background: rgba(74, 222, 128, 0.1);
       color: var(--success);
-      border: 1px solid rgba(0, 208, 132, 0.3);
+      border: 1px solid rgba(74, 222, 128, 0.2);
     }
 
     .status-message.error {
-      background: rgba(255, 71, 87, 0.15);
+      background: rgba(248, 113, 113, 0.1);
       color: var(--error);
-      border: 1px solid rgba(255, 71, 87, 0.3);
+      border: 1px solid rgba(248, 113, 113, 0.2);
+    }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     /* Right Panel - Results */
     .results-card {
-      background: var(--bg-card);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 20px;
       padding: 24px;
-      height: fit-content;
     }
 
-    .video-player-container {
-      background: #000;
-      border-radius: 16px;
+    .video-player-wrap {
+      background: var(--bg);
+      border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
       aspect-ratio: 9/16;
-      max-height: 400px;
+      max-height: 420px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .video-player-container video {
+    .video-player-wrap video {
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -356,28 +374,29 @@
 
     .video-placeholder {
       color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .video-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .video-author {
+      color: var(--cream);
+      font-weight: 600;
       font-size: 14px;
     }
 
-    .video-meta {
+    .video-stats {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
-
-    .video-meta-author {
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-
-    .video-meta-stats {
+      gap: 16px;
       color: var(--text-secondary);
       font-size: 13px;
-      display: flex;
-      gap: 12px;
     }
 
     /* Analysis Results */
@@ -390,102 +409,126 @@
       animation: fadeIn 0.3s ease;
     }
 
-    .section-title {
-      font-size: 11px;
+    .result-block {
+      margin-bottom: 24px;
+    }
+
+    .result-label {
+      font-size: 10px;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
+      letter-spacing: 1.2px;
+      margin-bottom: 10px;
     }
 
-    .field-badge {
+    /* Field Chips */
+    .chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      background: var(--bg-input);
-      border-radius: 20px;
-      margin: 4px;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 100px;
       font-size: 13px;
+      font-weight: 500;
+      margin: 4px;
     }
 
-    .field-badge.primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+    .chip.primary {
+      background: var(--accent);
       color: white;
     }
 
-    .field-badge .confidence {
+    .chip.primary .chip-score {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .chip.secondary {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--cream);
+    }
+
+    .chip.secondary .chip-score {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .chip-name {
+      text-transform: capitalize;
+    }
+
+    .chip-score {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      opacity: 0.8;
     }
 
-    .field-badge .field-name {
-      color: var(--text-primary);
-    }
-
-    .secondary-fields {
+    .chips-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: 6px;
+      margin: -4px;
     }
 
-    .transcription-box {
-      background: var(--bg-input);
+    /* Text Boxes */
+    .text-box {
+      background: var(--bg-surface);
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 20px;
+      padding: 16px 18px;
     }
 
-    .transcription-text {
-      color: var(--text-secondary);
-      font-size: 13px;
-      line-height: 1.6;
-      font-style: italic;
-    }
-
-    .summary-box {
-      background: var(--bg-input);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
-
-    .summary-text {
-      color: var(--text-primary);
+    .text-box p {
+      color: var(--text);
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
+    .text-box.transcription p {
+      color: var(--text-secondary);
+      font-style: italic;
+      font-size: 13px;
+    }
+
+    /* JSON Toggle */
     .json-toggle {
-      background: var(--border);
-      border: none;
-      border-radius: 8px;
-      padding: 10px 16px;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
       color: var(--text-secondary);
       font-size: 13px;
-      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      font-family: 'Sora', sans-serif;
       cursor: pointer;
-      width: 100%;
-      text-align: left;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      transition: all 0.15s ease;
     }
 
     .json-toggle:hover {
-      background: var(--bg-input);
+      background: var(--bg-muted);
+      color: var(--text);
+    }
+
+    .json-toggle-icon {
+      transition: transform 0.2s ease;
+    }
+
+    .json-toggle.open .json-toggle-icon {
+      transform: rotate(180deg);
     }
 
     .json-content {
       display: none;
       margin-top: 12px;
-      background: var(--bg-input);
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
       overflow: auto;
-      max-height: 400px;
+      max-height: 320px;
     }
 
     .json-content.show {
@@ -495,26 +538,20 @@
     .json-content pre {
       color: var(--text-secondary);
       font-size: 11px;
-      font-family: 'Monaco', 'Consolas', monospace;
+      font-family: 'JetBrains Mono', monospace;
       white-space: pre-wrap;
       word-break: break-all;
-    }
-
-    .footer {
-      text-align: center;
-      margin-top: 20px;
-      color: var(--text-muted);
-      font-size: 11px;
+      line-height: 1.6;
     }
 
     /* Spinner */
     .spinner {
       width: 18px;
       height: 18px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.25);
       border-top-color: white;
       border-radius: 50%;
-      animation: spin 0.8s linear infinite;
+      animation: spin 0.7s linear infinite;
     }
 
     @keyframes spin {
@@ -523,20 +560,20 @@
   </style>
 </head>
 <body>
-  <div class="bg-pattern"></div>
-
   <div class="app single-column" id="app">
-    <!-- Left Panel - Input & Progress -->
+    <!-- Left Panel -->
     <div class="left-panel">
       <div class="card">
-        <div class="logo">
-          <div class="logo-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
+        <div class="brand">
+          <div class="brand-mark">
+            <div class="brand-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </div>
+            <h1>Reel Analyzer</h1>
           </div>
-          <h1>Reel Analyzer</h1>
-          <p class="subtitle">Download & analyze Instagram Reels with AI</p>
+          <p class="brand-tagline">Extract insights from Instagram Reels using AI</p>
         </div>
 
         <form id="analyzeForm">
@@ -545,7 +582,7 @@
               <input
                 type="text"
                 id="urlInput"
-                placeholder="https://www.instagram.com/reel/..."
+                placeholder="Paste Instagram Reel URL..."
                 autocomplete="off"
                 spellcheck="false"
               >
@@ -554,21 +591,20 @@
           </div>
 
           <button type="submit" class="analyze-btn" id="analyzeBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"/>
-              <path d="m21 21-4.3-4.3"/>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
             </svg>
             Analyze Reel
           </button>
         </form>
 
         <div class="progress-section" id="progressSection">
-          <div class="stage-indicator">
-            <div class="stage-number" id="stageNumber">1</div>
-            <div class="stage-name" id="stageName">Initializing...</div>
+          <div class="stage-row">
+            <div class="stage-badge" id="stageNumber">1</div>
+            <div class="stage-label" id="stageName">Initializing...</div>
             <div class="elapsed-timer" id="elapsedTimer">0:00</div>
           </div>
-          <div class="progress-bar">
+          <div class="progress-track">
             <div class="progress-fill" id="progressFill" style="width: 0%"></div>
           </div>
         </div>
@@ -576,46 +612,54 @@
         <div class="status-message" id="statusMessage"></div>
 
         <div class="footer">
-          Powered by GPT-4o-mini & Whisper
+          Powered by GPT-4o-mini • Whisper
         </div>
       </div>
     </div>
 
-    <!-- Right Panel - Results -->
+    <!-- Right Panel -->
     <div class="right-panel" id="rightPanel">
       <div class="results-card">
-        <div class="video-player-container" id="videoContainer">
+        <div class="video-player-wrap" id="videoContainer">
           <span class="video-placeholder">Video will appear here...</span>
         </div>
 
-        <div class="video-meta" id="videoMeta" style="display: none;">
-          <span class="video-meta-author" id="videoAuthor">@username</span>
-          <div class="video-meta-stats">
+        <div class="video-info" id="videoMeta" style="display: none;">
+          <span class="video-author" id="videoAuthor">@username</span>
+          <div class="video-stats">
             <span id="videoDuration">0s</span>
             <span id="videoLikes">0 ❤️</span>
           </div>
         </div>
 
         <div class="analysis-section" id="analysisSection">
-          <div class="section-title">Primary Category</div>
-          <div id="primaryField"></div>
-
-          <div class="section-title" style="margin-top: 16px;">Secondary Categories</div>
-          <div class="secondary-fields" id="secondaryFields"></div>
-
-          <div class="section-title">Summary</div>
-          <div class="summary-box">
-            <div class="summary-text" id="summaryText"></div>
+          <div class="result-block">
+            <div class="result-label">Primary Category</div>
+            <div id="primaryField"></div>
           </div>
 
-          <div class="section-title">Transcription</div>
-          <div class="transcription-box">
-            <div class="transcription-text" id="transcriptionText">No transcription available</div>
+          <div class="result-block">
+            <div class="result-label">Related Topics</div>
+            <div class="chips-wrap" id="secondaryFields"></div>
+          </div>
+
+          <div class="result-block">
+            <div class="result-label">Summary</div>
+            <div class="text-box">
+              <p id="summaryText"></p>
+            </div>
+          </div>
+
+          <div class="result-block">
+            <div class="result-label">Transcription</div>
+            <div class="text-box transcription">
+              <p id="transcriptionText">No transcription available</p>
+            </div>
           </div>
 
           <button class="json-toggle" id="jsonToggle">
-            <span>📊 Full JSON Response</span>
-            <span>▼</span>
+            <span>View raw JSON</span>
+            <span class="json-toggle-icon">▼</span>
           </button>
           <div class="json-content" id="jsonContent">
             <pre id="jsonPre"></pre>
@@ -627,7 +671,7 @@
 
   <script>
     // ═══════════════════════════════════════════════════════════════════
-    // DEBUG LOGGING UTILITIES
+    // DEBUG LOGGING
     // ═══════════════════════════════════════════════════════════════════
     const DEBUG = true;
     const startTime = performance.now();
@@ -636,34 +680,20 @@
       if (!DEBUG) return;
       const elapsed = ((performance.now() - startTime) / 1000).toFixed(2);
       const prefix = `%c[${elapsed}s] %c[${category}]`;
-      const styles = ['color: #888', `color: ${getCategoryColor(category)}; font-weight: bold`];
-
-      if (data) {
-        console.log(prefix + ` ${message}`, ...styles, data);
-      } else {
-        console.log(prefix + ` ${message}`, ...styles);
-      }
+      const styles = ['color: #666', `color: ${getCategoryColor(category)}; font-weight: 600`];
+      data ? console.log(prefix + ` ${message}`, ...styles, data) : console.log(prefix + ` ${message}`, ...styles);
     }
 
-    function getCategoryColor(category) {
-      const colors = {
-        'WS': '#00d084',      // WebSocket - green
-        'UI': '#ff3366',      // UI events - pink
-        'FORM': '#ff6b35',    // Form events - orange
-        'PROGRESS': '#6366f1', // Progress - purple
-        'VIDEO': '#00bcd4',   // Video - cyan
-        'ANALYSIS': '#ffc107', // Analysis - yellow
-        'ERROR': '#ff4757'    // Errors - red
-      };
-      return colors[category] || '#ffffff';
+    function getCategoryColor(cat) {
+      return { WS: '#4ade80', UI: '#e8443a', FORM: '#f59e0b', PROGRESS: '#8b5cf6', VIDEO: '#06b6d4', ANALYSIS: '#fbbf24', ERROR: '#f87171' }[cat] || '#fff';
     }
 
-    console.log('%c═══════════════════════════════════════════════════════════', 'color: #ff3366');
-    console.log('%c   REEL ANALYZER - DEBUG MODE ENABLED', 'color: #ff3366; font-size: 16px; font-weight: bold');
-    console.log('%c═══════════════════════════════════════════════════════════', 'color: #ff3366');
+    console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'color: #e8443a');
+    console.log('%c  REEL ANALYZER • DEBUG MODE', 'color: #e8443a; font-size: 14px; font-weight: 700');
+    console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', 'color: #e8443a');
 
     // ═══════════════════════════════════════════════════════════════════
-    // DOM ELEMENTS
+    // DOM
     // ═══════════════════════════════════════════════════════════════════
     const app = document.getElementById('app');
     const form = document.getElementById('analyzeForm');
@@ -675,194 +705,102 @@
     const stageName = document.getElementById('stageName');
     const progressFill = document.getElementById('progressFill');
     const statusMessage = document.getElementById('statusMessage');
-    const rightPanel = document.getElementById('rightPanel');
     const videoContainer = document.getElementById('videoContainer');
     const videoMeta = document.getElementById('videoMeta');
     const analysisSection = document.getElementById('analysisSection');
     const jsonToggle = document.getElementById('jsonToggle');
     const jsonContent = document.getElementById('jsonContent');
-
     const elapsedTimer = document.getElementById('elapsedTimer');
-
-    debug('UI', 'DOM elements initialized');
 
     let ws = null;
     let analysisStartTime = null;
     let timerInterval = null;
 
     // ═══════════════════════════════════════════════════════════════════
-    // WEBSOCKET CONNECTION
+    // WEBSOCKET
     // ═══════════════════════════════════════════════════════════════════
     function connectWebSocket() {
       const wsUrl = `ws://${window.location.host}`;
       debug('WS', `Connecting to ${wsUrl}...`);
-
       ws = new WebSocket(wsUrl);
 
-      ws.onopen = () => {
-        debug('WS', '✓ Connected successfully');
-      };
-
-      ws.onmessage = (event) => {
-        const data = JSON.parse(event.data);
-        debug('WS', `← Received: ${data.type}`, data);
-        handleWebSocketMessage(data);
-      };
-
-      ws.onerror = (error) => {
-        debug('ERROR', 'WebSocket error', error);
-        showStatus('Connection error', 'error');
-      };
-
-      ws.onclose = () => {
-        debug('WS', '✗ Connection closed, reconnecting in 3s...');
-        setTimeout(connectWebSocket, 3000);
-      };
+      ws.onopen = () => debug('WS', '✓ Connected');
+      ws.onmessage = (e) => { const d = JSON.parse(e.data); debug('WS', `← ${d.type}`, d); handleMessage(d); };
+      ws.onerror = (e) => { debug('ERROR', 'WebSocket error', e); showStatus('Connection error', 'error'); };
+      ws.onclose = () => { debug('WS', '✗ Closed, reconnecting...'); setTimeout(connectWebSocket, 3000); };
     }
 
-    // ═══════════════════════════════════════════════════════════════════
-    // MESSAGE HANDLER
-    // ═══════════════════════════════════════════════════════════════════
-    function handleWebSocketMessage(data) {
+    function handleMessage(data) {
       switch (data.type) {
-        case 'connected':
-          debug('WS', `Session established: ${data.sessionId}`);
-          break;
-
-        case 'stage_update':
-          debug('PROGRESS', `Stage ${data.stage}: ${data.name} (${data.progress}%)`);
-          updateProgress(data.stage, data.name, data.progress);
-          break;
-
-        case 'video_ready':
-          debug('VIDEO', 'Video ready for preview', data.metadata);
-          showVideoPlayer(data.videoUrl, data.metadata);
-          break;
-
+        case 'connected': debug('WS', `Session: ${data.sessionId}`); break;
+        case 'stage_update': updateProgress(data.stage, data.name, data.progress); break;
+        case 'video_ready': showVideoPlayer(data.videoUrl, data.metadata); break;
         case 'analysis_complete':
           stopTimer();
-          const duration = analysisStartTime
-            ? ((performance.now() - analysisStartTime) / 1000).toFixed(2)
-            : 'N/A';
-          debug('ANALYSIS', `✓ Complete in ${duration}s`, {
-            tokens: data.result?.processing_metadata?.tokens_used,
-            fields: {
-              primary: data.result?.analysis?.context_fields?.primary?.field,
-              secondary: data.result?.analysis?.context_fields?.secondary?.map(f => f.field)
-            }
-          });
-          console.log('%c═══ FULL RESULT ═══', 'color: #ffc107; font-weight: bold');
-          console.log(data.result);
           showAnalysisResults(data.result);
           setLoading(false);
           showStatus('Analysis complete!', 'success');
           break;
-
         case 'error':
           stopTimer();
-          debug('ERROR', data.message);
           showStatus(data.message, 'error');
           setLoading(false);
           break;
-
-        default:
-          debug('WS', `Unknown message type: ${data.type}`, data);
       }
     }
 
     // ═══════════════════════════════════════════════════════════════════
-    // EVENT HANDLERS
+    // EVENTS
     // ═══════════════════════════════════════════════════════════════════
-
-    // Paste button
     pasteBtn.addEventListener('click', async () => {
-      debug('UI', 'Paste button clicked');
       try {
         const text = await navigator.clipboard.readText();
-        debug('UI', `Pasted URL: ${text.substring(0, 50)}...`);
         urlInput.value = text;
         urlInput.focus();
-      } catch (err) {
-        debug('ERROR', 'Clipboard access failed', err);
+      } catch (e) {
         showStatus('Could not access clipboard', 'error');
       }
     });
 
-    // Form submit
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      debug('FORM', '═══ FORM SUBMITTED ═══');
-
       const url = urlInput.value.trim();
-      debug('FORM', `URL: ${url}`);
 
-      if (!url) {
-        debug('FORM', '✗ Validation failed: empty URL');
-        showStatus('Please enter a URL', 'error');
-        return;
-      }
+      if (!url) return showStatus('Please enter a URL', 'error');
+      if (!url.includes('instagram.com')) return showStatus('Please enter a valid Instagram URL', 'error');
+      if (!ws || ws.readyState !== WebSocket.OPEN) return showStatus('Not connected to server', 'error');
 
-      if (!url.includes('instagram.com')) {
-        debug('FORM', '✗ Validation failed: not Instagram URL');
-        showStatus('Please enter a valid Instagram URL', 'error');
-        return;
-      }
-
-      if (!ws || ws.readyState !== WebSocket.OPEN) {
-        debug('FORM', `✗ WebSocket not ready (state: ${ws?.readyState})`);
-        showStatus('Not connected to server', 'error');
-        return;
-      }
-
-      debug('FORM', '✓ Validation passed');
-      debug('UI', 'Starting analysis flow...');
-
-      // Start analysis
+      debug('FORM', `Submitting: ${url}`);
       analysisStartTime = performance.now();
       startTimer();
       setLoading(true);
       resetResults();
       switchToSplitView();
-
-      const message = { type: 'analyze', url };
-      debug('WS', '→ Sending analyze request', message);
-      ws.send(JSON.stringify(message));
+      ws.send(JSON.stringify({ type: 'analyze', url }));
     });
 
-    // JSON toggle
     jsonToggle.addEventListener('click', () => {
-      const isShowing = jsonContent.classList.toggle('show');
-      debug('UI', `JSON panel ${isShowing ? 'opened' : 'closed'}`);
+      jsonContent.classList.toggle('show');
+      jsonToggle.classList.toggle('open');
     });
 
     // ═══════════════════════════════════════════════════════════════════
-    // UI STATE FUNCTIONS
+    // UI FUNCTIONS
     // ═══════════════════════════════════════════════════════════════════
     function setLoading(loading) {
-      debug('UI', `setLoading(${loading})`);
       analyzeBtn.disabled = loading;
-      if (loading) {
-        analyzeBtn.innerHTML = '<div class="spinner"></div> Analyzing...';
-        progressSection.classList.add('show');
-      } else {
-        analyzeBtn.innerHTML = `
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/>
-            <path d="m21 21-4.3-4.3"/>
-          </svg>
-          Analyze Another
-        `;
-      }
+      analyzeBtn.innerHTML = loading
+        ? '<div class="spinner"></div> Analyzing...'
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg> Analyze Another`;
+      if (loading) progressSection.classList.add('show');
     }
 
     function switchToSplitView() {
-      debug('UI', 'Switching to split view layout');
       app.classList.remove('single-column');
       app.classList.add('split-view');
     }
 
     function resetResults() {
-      debug('UI', 'Resetting results panel');
       videoContainer.innerHTML = '<span class="video-placeholder">Loading video...</span>';
       videoMeta.style.display = 'none';
       analysisSection.classList.remove('show');
@@ -875,40 +813,22 @@
     function updateProgress(stage, name, progress) {
       stageNumber.textContent = stage;
       stageName.textContent = name;
-
-      // Calculate overall progress (each stage contributes equally)
-      const totalStages = 6;
-      const stageWeight = 100 / totalStages;
-      const overallProgress = ((stage - 1) * stageWeight) + (progress * stageWeight / 100);
-      progressFill.style.width = `${overallProgress}%`;
+      const total = 6;
+      const overall = ((stage - 1) / total * 100) + (progress / total);
+      progressFill.style.width = `${overall}%`;
     }
 
     function showVideoPlayer(videoUrl, metadata) {
-      debug('VIDEO', `Loading video player: ${videoUrl}`);
-      videoContainer.innerHTML = `
-        <video controls autoplay loop>
-          <source src="${videoUrl}" type="video/mp4">
-        </video>
-      `;
+      debug('VIDEO', `Loading: ${videoUrl}`);
+      videoContainer.innerHTML = `<video controls autoplay loop><source src="${videoUrl}" type="video/mp4"></video>`;
 
       const video = videoContainer.querySelector('video');
       video.addEventListener('loadeddata', () => {
-        debug('VIDEO', '✓ Video loaded and ready to play');
-        // Try to play with sound (may be blocked by browser autoplay policy)
         video.muted = false;
-        video.play().catch(() => {
-          // If autoplay with sound fails, keep it muted
-          debug('VIDEO', '⚠ Autoplay with sound blocked, playing muted');
-          video.muted = true;
-          video.play();
-        });
-      });
-      video.addEventListener('error', (e) => {
-        debug('ERROR', 'Video failed to load', e);
+        video.play().catch(() => { video.muted = true; video.play(); });
       });
 
       if (metadata) {
-        debug('VIDEO', 'Setting video metadata', metadata);
         document.getElementById('videoAuthor').textContent = `@${metadata.author?.username || 'unknown'}`;
         document.getElementById('videoDuration').textContent = `${Math.round(metadata.duration_seconds || 0)}s`;
         document.getElementById('videoLikes').textContent = `${formatNumber(metadata.like_count || 0)} ❤️`;
@@ -916,94 +836,58 @@
       }
     }
 
-    // ═══════════════════════════════════════════════════════════════════
-    // TIMER FUNCTIONS
-    // ═══════════════════════════════════════════════════════════════════
     function startTimer() {
-      debug('UI', 'Starting elapsed timer');
       elapsedTimer.classList.remove('complete');
       elapsedTimer.textContent = '0:00';
-
       timerInterval = setInterval(() => {
-        const elapsed = (performance.now() - analysisStartTime) / 1000;
-        const minutes = Math.floor(elapsed / 60);
-        const seconds = Math.floor(elapsed % 60);
-        elapsedTimer.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        const s = (performance.now() - analysisStartTime) / 1000;
+        elapsedTimer.textContent = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
       }, 100);
     }
 
     function stopTimer() {
-      debug('UI', 'Stopping elapsed timer');
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
       elapsedTimer.classList.add('complete');
     }
 
     function showAnalysisResults(result) {
-      debug('ANALYSIS', 'Rendering analysis results to UI');
       const analysis = result.analysis;
-
-      // Primary field
       const primary = analysis.context_fields.primary;
-      debug('ANALYSIS', `Primary field: ${primary.field} (${Math.round(primary.confidence * 100)}%)`);
+
       document.getElementById('primaryField').innerHTML = `
-        <span class="field-badge primary">
-          <span class="field-name">${primary.field}</span>
-          <span class="confidence">${Math.round(primary.confidence * 100)}%</span>
-        </span>
-      `;
+        <span class="chip primary">
+          <span class="chip-name">${primary.field}</span>
+          <span class="chip-score">${Math.round(primary.confidence * 100)}%</span>
+        </span>`;
 
-      // Secondary fields
-      const secondaryContainer = document.getElementById('secondaryFields');
-      const secondaryFields = analysis.context_fields.secondary || [];
-      debug('ANALYSIS', `Secondary fields: ${secondaryFields.map(f => f.field).join(', ')}`);
-      secondaryContainer.innerHTML = secondaryFields
-        .map(f => `
-          <span class="field-badge">
-            <span class="field-name">${f.field}</span>
-            <span class="confidence">${Math.round(f.confidence * 100)}%</span>
-          </span>
-        `).join('');
+      const sec = analysis.context_fields.secondary || [];
+      document.getElementById('secondaryFields').innerHTML = sec.map(f => `
+        <span class="chip secondary">
+          <span class="chip-name">${f.field}</span>
+          <span class="chip-score">${Math.round(f.confidence * 100)}%</span>
+        </span>`).join('');
 
-      // Summary
-      const summary = analysis.content_summary || 'No summary available';
-      debug('ANALYSIS', `Summary: ${summary.substring(0, 100)}...`);
-      document.getElementById('summaryText').textContent = summary;
-
-      // Transcription
-      const transcription = analysis.transcription?.text;
-      debug('ANALYSIS', `Transcription: ${transcription ? transcription.substring(0, 100) + '...' : 'None'}`);
-      document.getElementById('transcriptionText').textContent =
-        transcription || 'No transcription available';
-
-      // JSON
+      document.getElementById('summaryText').textContent = analysis.content_summary || 'No summary available';
+      document.getElementById('transcriptionText').textContent = analysis.transcription?.text || 'No transcription available';
       document.getElementById('jsonPre').textContent = JSON.stringify(result, null, 2);
 
       analysisSection.classList.add('show');
-      debug('UI', '✓ Analysis results rendered');
     }
 
     function showStatus(message, type) {
-      debug('UI', `Status: [${type.toUpperCase()}] ${message}`);
       statusMessage.textContent = message;
       statusMessage.className = `status-message show ${type}`;
     }
 
-    function formatNumber(num) {
-      if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
-      if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
-      return num.toString();
+    function formatNumber(n) {
+      if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+      if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+      return n.toString();
     }
 
-    // ═══════════════════════════════════════════════════════════════════
-    // INITIALIZATION
-    // ═══════════════════════════════════════════════════════════════════
-    debug('UI', 'Initializing application...');
+    // Init
     connectWebSocket();
     urlInput.focus();
-    debug('UI', '✓ Application ready');
   </script>
 </body>
 </html>
