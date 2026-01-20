@@ -229,7 +229,7 @@ export async function downloadVideo(url, outputPath, onProgress) {
   return new Promise((resolve, reject) => {
     debug(`Download requested: ${url}`);
     debug(`Target path: ${outputPath}`);
-    
+
     // Remove extension from outputPath as yt-dlp will add it
     const outputTemplate = outputPath.replace(/\.mp4$/i, '');
     debug(`Output template: ${outputTemplate}`);
@@ -264,7 +264,7 @@ export async function downloadVideo(url, outputPath, onProgress) {
     const ytdlp = getYtdlpPath();
     debug(`Using yt-dlp: ${ytdlp}`);
     debug(`Command: ${ytdlp} ${args.join(' ')}`);
-    
+
     const proc = spawn(ytdlp, args, {
       shell: false,
       windowsHide: true,
@@ -294,7 +294,7 @@ export async function downloadVideo(url, outputPath, onProgress) {
 
     proc.on('close', (code) => {
       debug(`yt-dlp exited with code: ${code}`);
-      
+
       // List what's in the output directory
       if (existsSync(outputDir)) {
         const files = readdirSync(outputDir);
@@ -305,13 +305,13 @@ export async function downloadVideo(url, outputPath, onProgress) {
           debug(`  ${file}: ${(stats.size / 1024).toFixed(1)} KB`);
         });
       }
-      
+
       if (code === 0) {
         // Find the actual output file
         const expectedPath = `${outputTemplate}.mp4`;
         debug(`Looking for: ${expectedPath}`);
         debug(`Exists: ${existsSync(expectedPath)}`);
-        
+
         if (existsSync(expectedPath)) {
           const stats = statSync(expectedPath);
           debug(`✓ Found video: ${expectedPath} (${(stats.size / 1024 / 1024).toFixed(2)} MB)`);

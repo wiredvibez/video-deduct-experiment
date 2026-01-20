@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "last_updated": "2026-01-19T22:06:42.380Z",
+  "last_updated": "2026-01-20T08:37:35.845Z",
   "fields": [
     "entertainment",
     "education",
@@ -32,6 +32,7 @@
     "nature",
     "history",
     "spirituality",
-    "seo"
+    "seo",
+    "math"
   ]
 }

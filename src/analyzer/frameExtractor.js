@@ -43,7 +43,7 @@ function getRefreshedEnv() {
 
 function getFfmpegPath() {
   if (ffmpegPath) return ffmpegPath;
-  
+
   if (process.platform === 'win32') {
     try {
       const env = getRefreshedEnv();
