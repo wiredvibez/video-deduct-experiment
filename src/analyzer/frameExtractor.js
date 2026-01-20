@@ -65,16 +65,22 @@ function getFfmpegPath() {
 }
 
 /**
- * Extract frames from a video file (1 frame per second)
+ * Extract frames from a video file
  * @param {string} videoPath - Path to video file
  * @param {string} outputDir - Directory to save frames
  * @param {function} onProgress - Progress callback (0-100)
+ * @param {object} options - Extraction options
+ * @param {number} options.fps - Frames per second to extract (default: 1)
+ * @param {string} options.prefix - Filename prefix (default: 'frame')
  * @returns {Promise<string[]>} Array of frame file paths
  */
-export async function extractFrames(videoPath, outputDir, onProgress) {
+export async function extractFrames(videoPath, outputDir, onProgress, options = {}) {
+  const { fps = 1, prefix = 'frame' } = options;
+
   return new Promise((resolve, reject) => {
     debug(`Input: ${videoPath}`);
     debug(`Output dir: ${outputDir}`);
+    debug(`FPS: ${fps}`);
 
     // Ensure output directory exists
     if (!existsSync(outputDir)) {
@@ -82,12 +88,12 @@ export async function extractFrames(videoPath, outputDir, onProgress) {
       debug('Created output directory');
     }
 
-    const outputPattern = join(outputDir, 'frame_%03d.jpg');
+    const outputPattern = join(outputDir, `${prefix}_%04d.jpg`);
 
-    // ffmpeg command: extract 1 frame per second, resize to max 512px width for API efficiency
+    // ffmpeg command: extract frames at specified fps, resize to max 512px width
     const args = [
       '-i', videoPath,
-      '-vf', 'fps=1,scale=512:-1',  // 1 fps, scale to 512px width
+      '-vf', `fps=${fps},scale=512:-1`,
       '-q:v', '2',                   // High quality JPEG
       '-y',                          // Overwrite
       outputPattern
@@ -110,7 +116,6 @@ export async function extractFrames(videoPath, outputDir, onProgress) {
       // Parse progress from ffmpeg output (time=XX:XX:XX.XX)
       const timeMatch = stderr.match(/time=(\d+):(\d+):(\d+\.\d+)/);
       if (timeMatch && onProgress) {
-        // We can't know total duration here easily, so just report we're working
         onProgress(-1); // -1 means "working but unknown progress"
       }
     });
@@ -121,7 +126,7 @@ export async function extractFrames(videoPath, outputDir, onProgress) {
       if (code === 0) {
         // Get list of extracted frames
         const frames = readdirSync(outputDir)
-          .filter(f => f.startsWith('frame_') && f.endsWith('.jpg'))
+          .filter(f => f.startsWith(`${prefix}_`) && f.endsWith('.jpg'))
           .sort()
           .map(f => join(outputDir, f));
 
@@ -129,9 +134,8 @@ export async function extractFrames(videoPath, outputDir, onProgress) {
           debug('ERROR: No frames extracted');
           reject(new Error('No frames extracted from video'));
         } else {
-          // Log frame sizes
           const totalSize = frames.reduce((sum, f) => sum + statSync(f).size, 0);
-          debug(`✓ Extracted ${frames.length} frames (${(totalSize / 1024).toFixed(1)} KB total)`);
+          debug(`✓ Extracted ${frames.length} frames at ${fps}fps (${(totalSize / 1024).toFixed(1)} KB total)`);
           resolve(frames);
         }
       } else {

@@ -91,7 +91,7 @@ export async function analyzeFrames({ framePaths, transcription, metadata, field
           ]
         }
       ],
-      max_tokens: 1000,
+      max_tokens: 1500,  // Increased for breakdownable field
       temperature: 0.3  // Lower temperature for more consistent output
     });
 
@@ -113,7 +113,9 @@ export async function analyzeFrames({ framePaths, transcription, metadata, field
         debug('Result:', {
           primary: analysis.primary_field?.field,
           secondary: analysis.secondary_fields?.map(f => f.field),
-          summary: analysis.content_summary?.substring(0, 50) + '...'
+          summary: analysis.content_summary?.substring(0, 50) + '...',
+          breakdownable: analysis.breakdownable?.is_breakdownable,
+          breakdown_confidence: analysis.breakdownable?.confidence
         });
       } else {
         debug('ERROR: No JSON found in response');

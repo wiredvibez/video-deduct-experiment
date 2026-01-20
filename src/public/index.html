@@ -236,6 +236,123 @@
       height: 18px;
     }
 
+    /* Model Toggle */
+    .model-toggle {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--bg-surface);
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .model-btn {
+      flex: 1;
+      padding: 10px 12px;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      font-family: 'Sora', sans-serif;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .model-btn:hover:not(.active) {
+      color: var(--text-secondary);
+      background: var(--bg-muted);
+    }
+
+    .model-btn.active {
+      background: var(--bg-muted);
+      color: var(--cream);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .model-btn .model-name {
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .model-btn .model-desc {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.7;
+    }
+
+    .model-btn.active .model-name {
+      color: var(--cream);
+    }
+
+    /* Level Buttons */
+    .level-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .level-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 14px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .level-btn:hover:not(:disabled) {
+      background: var(--bg-muted);
+      border-color: var(--text-muted);
+      color: var(--text);
+    }
+
+    .level-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .level-btn.featured {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .level-btn.featured:hover:not(:disabled) {
+      background: var(--accent-dim);
+      border-color: var(--accent-dim);
+    }
+
+    .level-btn .level-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .level-btn .level-label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .level-btn.featured .level-num,
+    .level-btn.featured .level-label {
+      color: white;
+    }
+
     /* Progress Section */
     .progress-section {
       margin-top: 28px;
@@ -544,6 +661,207 @@
       line-height: 1.6;
     }
 
+    /* L3 Deep Analysis - Timeline */
+    .deep-section {
+      display: none;
+      margin-bottom: 24px;
+    }
+
+    .deep-section.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .breakdown-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .breakdown-type {
+      background: var(--accent);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .breakdown-count {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .timeline-item:hover {
+      border-color: var(--accent);
+      background: var(--bg-muted);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -21px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+    }
+
+    .timeline-item-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    .timeline-item-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--bg);
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .timeline-item-summary {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .timeline-item-details {
+      display: none;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .timeline-item.expanded .timeline-item-details {
+      display: block;
+    }
+
+    .timeline-item-explanation {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .timeline-item-prompt {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .timeline-item-prompt-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item-prompt-text {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      font-style: italic;
+    }
+
+    .timeline-item-toggle {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 0;
+      font-family: 'Sora', sans-serif;
+    }
+
+    .timeline-item-toggle:hover {
+      text-decoration: underline;
+    }
+
+    /* L3 Prompt Display */
+    .prompt-section {
+      display: none;
+      margin-bottom: 24px;
+    }
+
+    .prompt-section.show {
+      display: block;
+    }
+
+    .prompt-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .prompt-box pre {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    /* L3 Skip Notice */
+    .skip-notice {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fbbf24;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
     /* Spinner */
     .spinner {
       width: 18px;
@@ -590,12 +908,31 @@
             </div>
           </div>
 
-          <button type="submit" class="analyze-btn" id="analyzeBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="5 3 19 12 5 21 5 3"/>
-            </svg>
-            Analyze Reel
-          </button>
+          <div class="model-toggle">
+            <button type="button" class="model-btn active" data-model="gpt">
+              <span class="model-name">GPT-4o-mini</span>
+              <span class="model-desc">Frame-by-frame</span>
+            </button>
+            <button type="button" class="model-btn" data-model="gemini">
+              <span class="model-name">Gemini 2.5</span>
+              <span class="model-desc">Native video</span>
+            </button>
+          </div>
+
+          <div class="level-buttons">
+            <button type="button" class="level-btn" data-level="1">
+              <span class="level-num">L1</span>
+              <span class="level-label">Download</span>
+            </button>
+            <button type="button" class="level-btn" data-level="2">
+              <span class="level-num">L2</span>
+              <span class="level-label">Analyze</span>
+            </button>
+            <button type="button" class="level-btn featured" data-level="3">
+              <span class="level-num">L3</span>
+              <span class="level-label">Deep</span>
+            </button>
+          </div>
         </form>
 
         <div class="progress-section" id="progressSection">
@@ -612,7 +949,7 @@
         <div class="status-message" id="statusMessage"></div>
 
         <div class="footer">
-          Powered by GPT-4o-mini • Whisper
+          Powered by GPT-4o-mini • Gemini 1.5 • Whisper
         </div>
       </div>
     </div>
@@ -633,6 +970,9 @@
         </div>
 
         <div class="analysis-section" id="analysisSection">
+          <!-- L3 Skip Notice (shown when deep analysis skipped) -->
+          <div class="skip-notice" id="skipNotice" style="display: none;"></div>
+
           <div class="result-block">
             <div class="result-label">Primary Category</div>
             <div id="primaryField"></div>
@@ -641,6 +981,24 @@
           <div class="result-block">
             <div class="result-label">Related Topics</div>
             <div class="chips-wrap" id="secondaryFields"></div>
+          </div>
+
+          <!-- L3 Deep Analysis Timeline -->
+          <div class="deep-section" id="deepSection">
+            <div class="result-label">Content Breakdown</div>
+            <div class="breakdown-header">
+              <span class="breakdown-type" id="breakdownType">Items</span>
+              <span class="breakdown-count" id="breakdownCount">0 items found</span>
+            </div>
+            <div class="timeline" id="timeline"></div>
+          </div>
+
+          <!-- L3 Prompt Used -->
+          <div class="prompt-section" id="promptSection">
+            <div class="result-label">L3 Analysis Prompt Used</div>
+            <div class="prompt-box">
+              <pre id="promptText"></pre>
+            </div>
           </div>
 
           <div class="result-block">
@@ -715,6 +1073,8 @@
     let ws = null;
     let analysisStartTime = null;
     let timerInterval = null;
+    let currentLevel = 2;
+    let currentModel = 'gpt'; // 'gpt' or 'gemini'
 
     // ═══════════════════════════════════════════════════════════════════
     // WEBSOCKET
@@ -752,6 +1112,9 @@
     // ═══════════════════════════════════════════════════════════════════
     // EVENTS
     // ═══════════════════════════════════════════════════════════════════
+    const levelBtns = document.querySelectorAll('.level-btn');
+    const modelBtns = document.querySelectorAll('.model-btn');
+
     pasteBtn.addEventListener('click', async () => {
       try {
         const text = await navigator.clipboard.readText();
@@ -762,22 +1125,42 @@
       }
     });
 
-    form.addEventListener('submit', async (e) => {
+    // Model toggle clicks
+    modelBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        modelBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentModel = btn.dataset.model;
+        debug('UI', `Model switched to: ${currentModel}`);
+      });
+    });
+
+    // Level button clicks
+    levelBtns.forEach(btn => {
+      btn.addEventListener('click', () => startAnalysis(parseInt(btn.dataset.level)));
+    });
+
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
+      startAnalysis(2); // Default to L2 on Enter
+    });
+
+    function startAnalysis(level) {
       const url = urlInput.value.trim();
 
       if (!url) return showStatus('Please enter a URL', 'error');
       if (!url.includes('instagram.com')) return showStatus('Please enter a valid Instagram URL', 'error');
       if (!ws || ws.readyState !== WebSocket.OPEN) return showStatus('Not connected to server', 'error');
 
-      debug('FORM', `Submitting: ${url}`);
+      debug('FORM', `Starting L${level} analysis with ${currentModel.toUpperCase()}: ${url}`);
+      currentLevel = level;
       analysisStartTime = performance.now();
       startTimer();
-      setLoading(true);
+      setLoading(true, level);
       resetResults();
-      switchToSplitView();
-      ws.send(JSON.stringify({ type: 'analyze', url }));
-    });
+      if (level > 1) switchToSplitView();
+      ws.send(JSON.stringify({ type: 'analyze', url, level, model: currentModel }));
+    }
 
     jsonToggle.addEventListener('click', () => {
       jsonContent.classList.toggle('show');
@@ -787,12 +1170,14 @@
     // ═══════════════════════════════════════════════════════════════════
     // UI FUNCTIONS
     // ═══════════════════════════════════════════════════════════════════
-    function setLoading(loading) {
-      analyzeBtn.disabled = loading;
-      analyzeBtn.innerHTML = loading
-        ? '<div class="spinner"></div> Analyzing...'
-        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg> Analyze Another`;
-      if (loading) progressSection.classList.add('show');
+    function setLoading(loading, level = 2) {
+      levelBtns.forEach(btn => btn.disabled = loading);
+
+      if (loading) {
+        const levelNames = { 1: 'Downloading', 2: 'Analyzing', 3: 'Deep Analyzing' };
+        stageName.textContent = levelNames[level] + '...';
+        progressSection.classList.add('show');
+      }
     }
 
     function switchToSplitView() {
@@ -813,9 +1198,10 @@
     function updateProgress(stage, name, progress) {
       stageNumber.textContent = stage;
       stageName.textContent = name;
-      const total = 6;
+      // L1=1 stage, L2=6 stages, L3=8 stages
+      const total = currentLevel === 1 ? 1 : (currentLevel === 3 ? 8 : 6);
       const overall = ((stage - 1) / total * 100) + (progress / total);
-      progressFill.style.width = `${overall}%`;
+      progressFill.style.width = `${Math.min(overall, 100)}%`;
     }
 
     function showVideoPlayer(videoUrl, metadata) {
@@ -853,13 +1239,18 @@
     function showAnalysisResults(result) {
       const analysis = result.analysis;
       const primary = analysis.context_fields.primary;
+      const level = result.level || 2;
 
+      debug('ANALYSIS', `Rendering L${level} results`);
+
+      // Primary field
       document.getElementById('primaryField').innerHTML = `
         <span class="chip primary">
           <span class="chip-name">${primary.field}</span>
           <span class="chip-score">${Math.round(primary.confidence * 100)}%</span>
         </span>`;
 
+      // Secondary fields
       const sec = analysis.context_fields.secondary || [];
       document.getElementById('secondaryFields').innerHTML = sec.map(f => `
         <span class="chip secondary">
@@ -867,11 +1258,89 @@
           <span class="chip-score">${Math.round(f.confidence * 100)}%</span>
         </span>`).join('');
 
+      // Summary & Transcription
       document.getElementById('summaryText').textContent = analysis.content_summary || 'No summary available';
       document.getElementById('transcriptionText').textContent = analysis.transcription?.text || 'No transcription available';
+
+      // L3 Deep Analysis Results
+      const deepSection = document.getElementById('deepSection');
+      const promptSection = document.getElementById('promptSection');
+      const skipNotice = document.getElementById('skipNotice');
+
+      // Hide by default
+      deepSection.classList.remove('show');
+      promptSection.classList.remove('show');
+      skipNotice.style.display = 'none';
+
+      if (level === 3) {
+        // Check if deep analysis was skipped
+        if (result.deep_analysis_skipped) {
+          skipNotice.textContent = `⚠ Deep analysis skipped: ${result.skip_reason}`;
+          skipNotice.style.display = 'block';
+        } else if (result.deep_analysis_failed) {
+          skipNotice.textContent = `⚠ Deep analysis failed: ${result.deep_analysis_error}. Showing L2 results.`;
+          skipNotice.style.display = 'block';
+        } else if (result.deep_analysis) {
+          // Show deep analysis results
+          const deep = result.deep_analysis;
+          const breakdown = deep.breakdown;
+
+          if (breakdown && breakdown.items && breakdown.items.length > 0) {
+            // Set breakdown header
+            document.getElementById('breakdownType').textContent = breakdown.breakdown_type || 'Items';
+            document.getElementById('breakdownCount').textContent = `${breakdown.items.length} items found`;
+
+            // Render timeline
+            const timeline = document.getElementById('timeline');
+            timeline.innerHTML = breakdown.items.map((item, idx) => `
+              <div class="timeline-item" data-idx="${idx}">
+                <div class="timeline-item-header">
+                  <span class="timeline-item-name">${idx + 1}. ${item.name}</span>
+                  <span class="timeline-item-time">${formatTime(item.timestamp_start)} - ${formatTime(item.timestamp_end)}</span>
+                </div>
+                <div class="timeline-item-summary">${item.summary || ''}</div>
+                <button class="timeline-item-toggle" onclick="toggleTimelineItem(${idx})">Show details</button>
+                <div class="timeline-item-details">
+                  <div class="timeline-item-explanation">${item.detailed_explanation || ''}</div>
+                  ${item.image_generation_prompt ? `
+                    <div class="timeline-item-prompt">
+                      <div class="timeline-item-prompt-label">Image Generation Prompt</div>
+                      <div class="timeline-item-prompt-text">${item.image_generation_prompt}</div>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            `).join('');
+
+            deepSection.classList.add('show');
+          }
+
+          // Show the prompt used
+          if (deep.prompt_used) {
+            document.getElementById('promptText').textContent = deep.prompt_used;
+            promptSection.classList.add('show');
+          }
+        }
+      }
+
+      // Full JSON
       document.getElementById('jsonPre').textContent = JSON.stringify(result, null, 2);
 
       analysisSection.classList.add('show');
+    }
+
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = Math.floor(seconds % 60);
+      const ms = Math.round((seconds % 1) * 10);
+      return `${m}:${String(s).padStart(2, '0')}.${ms}`;
+    }
+
+    function toggleTimelineItem(idx) {
+      const item = document.querySelector(`.timeline-item[data-idx="${idx}"]`);
+      const btn = item.querySelector('.timeline-item-toggle');
+      item.classList.toggle('expanded');
+      btn.textContent = item.classList.contains('expanded') ? 'Hide details' : 'Show details';
     }
 
     function showStatus(message, type) {
